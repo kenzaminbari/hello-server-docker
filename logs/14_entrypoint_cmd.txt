@@ -1,0 +1,28 @@
+$ docker build -q -f versions\Dockerfile.v3 -t kenzaminbari/hello-server:v3 .
+sha256:d9995d4b37e040d7342cba9f209ff90ee0349912654d79c1485a29d3b6991b28
+
+$ docker run -d --name t1 kenzaminbari/hello-server:v3
+c0bb8baff660bceccdeaf88cf9452d6bf07506acfd0595bff1e005d8ce902590
+
+$ docker logs t1
+Serveur demarre sur le port 8080
+
+$ docker inspect -f "{{.Path}} {{.Args}}" t1
+java [-jar app.jar]
+
+$ docker run --rm kenzaminbari/hello-server:v3 -version
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+
+$ docker run --rm kenzaminbari/hello-server:v3 env
+Error: Could not find or load main class env
+Caused by: java.lang.ClassNotFoundException: env
+
+$ docker run --rm --entrypoint sh kenzaminbari/hello-server:v3 -c "whoami; pwd; ls"
+root
+/app
+app.jar
+
+$ docker inspect -f "Entrypoint={{.Config.Entrypoint}} Cmd={{.Config.Cmd}}" kenzaminbari/hello-server:v3
+Entrypoint=[java] Cmd=[-jar app.jar]

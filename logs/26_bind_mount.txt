@@ -1,0 +1,11 @@
+$ curl -s localhost:8085/bonjour.txt
+Bonjour MODIFIE dans l'editeur, sans docker cp !
+
+$ docker inspect -f "{{range .Mounts}}{{.Type}}: {{.Source}} -> {{.Destination}}{{end}}" web
+bind: C:\Users\ACER\Downloads\DevoirDocker -> /usr/share/nginx/html
+
+$ docker rm -f web
+web
+
+$ docker volume rm pages
+pages

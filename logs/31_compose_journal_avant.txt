@@ -1,0 +1,13 @@
+$ docker compose up -d
+Container devoirdocker-ar-1 Running 
+ Container devoirdocker-client-1 Running 
+ Container devoirdocker-fr-1 Running
+
+$ docker compose exec client cat /data/log.txt
+Bonjour depuis la machine d585af3ef4c5 !
+Bonjour depuis la machine d585af3ef4c5 !
+Bonjour depuis la machine d585af3ef4c5 !
+Bonjour depuis la machine d585af3ef4c5 !
+Bonjour depuis la machine d585af3ef4c5 !
+Bonjour depuis la machine d585af3ef4c5 !
+Bonjour depuis la machine d585af3ef4c5 !

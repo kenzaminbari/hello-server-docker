@@ -1,0 +1,32 @@
+$ docker run -d --name hello -p 8081:8080 kenzaminbari/hello-server:v4
+497c916e6c6109d84824e51af2e13fb1d9222fd5d149b7db4016cce8ba5a29f2
+docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint hello (299130a624479ad19d452455ba0f783db010ae47ce106f25d04c38415fa32eac): Bind for 0.0.0.0:8081 failed: port is already allocated
+
+Run 'docker run --help' for more information
+
+$ docker ps --filter name=hello --format "{{.Names}}  {{.Status}}"
+
+
+$ docker ps --filter name=hello --format "{{.Names}}  {{.Status}}"
+
+
+$ docker ps --filter name=hello --format "{{.Names}}  {{.Status}}"
+
+
+$ docker ps --filter name=hello --format "{{.Names}}  {{.Status}}"
+
+
+$ docker kill --signal=STOP hello
+Error response from daemon: cannot kill container: hello: container 497c916e6c6109d84824e51af2e13fb1d9222fd5d149b7db4016cce8ba5a29f2 is not running
+
+$ docker ps --filter name=hello --format "{{.Names}}  {{.Status}}"
+
+
+$ docker ps --filter name=hello --format "{{.Names}}  {{.Status}}"
+
+
+$ docker ps --filter name=hello --format "{{.Names}}  {{.Status}}"
+
+
+$ docker inspect -f "{{.State.Health.Status}} - echecs: {{.State.Health.FailingStreak}}" hello
+template parsing error: template: :1:8: executing "" at <.State.Health.Status>: map has no entry for key "Health"

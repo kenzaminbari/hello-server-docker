@@ -1,0 +1,91 @@
+$ docker tag kenzaminbari/hello-server:v4 kenzaminbari/hello-server:1.0
+
+
+$ docker push kenzaminbari/hello-server:1.0
+The push refers to repository [docker.io/kenzaminbari/hello-server]
+44136fa355b3: Waiting
+8992e4fd6518: Waiting
+44136fa355b3: Waiting
+cb99678e5a4c: Waiting
+881fc932939e: Waiting
+8992e4fd6518: Waiting
+cb99678e5a4c: Waiting
+881fc932939e: Waiting
+8992e4fd6518: Waiting
+44136fa355b3: Waiting
+cb99678e5a4c: Waiting
+881fc932939e: Waiting
+8992e4fd6518: Waiting
+44136fa355b3: Waiting
+cb99678e5a4c: Waiting
+881fc932939e: Waiting
+8992e4fd6518: Waiting
+44136fa355b3: Waiting
+8992e4fd6518: Waiting
+44136fa355b3: Waiting
+cb99678e5a4c: Waiting
+881fc932939e: Waiting
+881fc932939e: Waiting
+8992e4fd6518: Waiting
+44136fa355b3: Waiting
+cb99678e5a4c: Waiting
+8992e4fd6518: Waiting
+44136fa355b3: Waiting
+cb99678e5a4c: Waiting
+881fc932939e: Waiting
+8992e4fd6518: Waiting
+44136fa355b3: Waiting
+cb99678e5a4c: Waiting
+881fc932939e: Waiting
+44136fa355b3: Waiting
+cb99678e5a4c: Waiting
+881fc932939e: Waiting
+8992e4fd6518: Waiting
+8992e4fd6518: Waiting
+44136fa355b3: Waiting
+cb99678e5a4c: Waiting
+881fc932939e: Waiting
+8992e4fd6518: Waiting
+44136fa355b3: Waiting
+cb99678e5a4c: Layer already exists
+881fc932939e: Waiting
+89406ef15e50: Waiting
+881fc932939e: Waiting
+89406ef15e50: Waiting
+8992e4fd6518: Waiting
+44136fa355b3: Waiting
+44136fa355b3: Waiting
+7c3a5aabfc1c: Waiting
+881fc932939e: Layer already exists
+89406ef15e50: Waiting
+8992e4fd6518: Waiting
+8992e4fd6518: Waiting
+44136fa355b3: Waiting
+7c3a5aabfc1c: Waiting
+89406ef15e50: Waiting
+2db787ed6893: Waiting
+89406ef15e50: Waiting
+8992e4fd6518: Waiting
+44136fa355b3: Already exists
+7c3a5aabfc1c: Waiting
+f62f94d93217: Waiting
+7c3a5aabfc1c: Waiting
+2db787ed6893: Waiting
+89406ef15e50: Layer already exists
+8992e4fd6518: Waiting
+f62f94d93217: Waiting
+7c3a5aabfc1c: Layer already exists
+2db787ed6893: Layer already exists
+80a2c8121fb6: Waiting
+61ea6cea8e12: Waiting
+f62f94d93217: Layer already exists
+80a2c8121fb6: Waiting
+61ea6cea8e12: Waiting
+80a2c8121fb6: Layer already exists
+61ea6cea8e12: Waiting
+61ea6cea8e12: Waiting
+61ea6cea8e12: Waiting
+61ea6cea8e12: Waiting
+8992e4fd6518: Pushed
+61ea6cea8e12: Pushed
+1.0: digest: sha256:33a856de124d1d290703d59f6be49700c406bdc8c0c48ce1e0d03713e19852fa size: 856

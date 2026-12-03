@@ -1,0 +1,44 @@
+$ docker images kenzaminbari/hello-server
+IMAGE                            ID             DISK USAGE   CONTENT SIZE   EXTRA
+kenzaminbari/hello-server:1.0    33a856de124d        295MB         76.7MB        
+kenzaminbari/hello-server:mono   04718e127ee8        847MB          261MB        
+kenzaminbari/hello-server:v1     d33b74dd9a79        295MB         76.7MB        
+kenzaminbari/hello-server:v2     3d5a42b1721b        295MB         76.7MB        
+kenzaminbari/hello-server:v3     d9995d4b37e0        295MB         76.7MB        
+kenzaminbari/hello-server:v4     33a856de124d        295MB         76.7MB
+
+$ docker inspect -f "mono | couches={{len .RootFS.Layers}} | user={{.Config.User}} | health={{.Config.Healthcheck}}" kenzaminbari/hello-server:mono
+mono | couches=12 | user= | health=<nil>
+$ docker inspect -f "v1 | couches={{len .RootFS.Layers}} | user={{.Config.User}} | health={{.Config.Healthcheck}}" kenzaminbari/hello-server:v1
+v1 | couches=7 | user= | health=<nil>
+$ docker inspect -f "v2 | couches={{len .RootFS.Layers}} | user={{.Config.User}} | health={{.Config.Healthcheck}}" kenzaminbari/hello-server:v2
+v2 | couches=7 | user= | health=<nil>
+$ docker inspect -f "v3 | couches={{len .RootFS.Layers}} | user={{.Config.User}} | health={{.Config.Healthcheck}}" kenzaminbari/hello-server:v3
+v3 | couches=7 | user= | health=<nil>
+$ docker inspect -f "v4 | couches={{len .RootFS.Layers}} | user={{.Config.User}} | health={{.Config.Healthcheck}}" kenzaminbari/hello-server:v4
+v4 | couches=8 | user=app | health={[CMD-SHELL wget -qO- http://localhost:8080/ || exit 1] 10s 3s 5s 0s 3}
+
+$ docker history kenzaminbari/hello-server:v4
+IMAGE          CREATED          CREATED BY                                      SIZE      COMMENT
+33a856de124d   4 minutes ago    CMD ["-jar" "app.jar"]                          0B        buildkit.dockerfile.v0
+<missing>      4 minutes ago    ENTRYPOINT ["java"]                             0B        buildkit.dockerfile.v0
+<missing>      4 minutes ago    HEALTHCHECK {Test:[CMD-SHELL wget -qO- http:…   0B        buildkit.dockerfile.v0
+<missing>      4 minutes ago    USER app                                        0B        buildkit.dockerfile.v0
+<missing>      4 minutes ago    EXPOSE [8080/tcp]                               0B        buildkit.dockerfile.v0
+<missing>      4 minutes ago    ENV GREETING=Bonjour                            0B        buildkit.dockerfile.v0
+<missing>      4 minutes ago    LABEL org.opencontainers.image.version=1.0      0B        buildkit.dockerfile.v0
+<missing>      4 minutes ago    ARG APP_VERSION=1.0                             0B        buildkit.dockerfile.v0
+<missing>      4 minutes ago    COPY /src/target/hello-server.jar app.jar # …   12.3kB    buildkit.dockerfile.v0
+<missing>      42 minutes ago   RUN /bin/sh -c addgroup -S app && adduser -S…   41kB      buildkit.dockerfile.v0
+<missing>      45 minutes ago   WORKDIR /app                                    8.19kB    buildkit.dockerfile.v0
+<missing>      13 days ago      ENTRYPOINT ["/__cacert_entrypoint.sh"]          0B        buildkit.dockerfile.v0
+<missing>      13 days ago      COPY --chmod=755 entrypoint.sh /__cacert_ent…   12.3kB    buildkit.dockerfile.v0
+<missing>      13 days ago      RUN /bin/sh -c set -eux;     echo "Verifying…   12.3kB    buildkit.dockerfile.v0
+<missing>      13 days ago      RUN /bin/sh -c set -eux;     ARCH="$(apk --p…   165MB     buildkit.dockerfile.v0
+<missing>      13 days ago      ENV JAVA_VERSION=jdk-21.0.13.1+2                0B        buildkit.dockerfile.v0
+<missing>      13 days ago      RUN /bin/sh -c set -eux;     apk add --no-ca…   44MB      buildkit.dockerfile.v0
+<missing>      13 days ago      ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_AL…   0B        buildkit.dockerfile.v0
+<missing>      13 days ago      ENV PATH=/opt/java/openjdk/bin:/usr/local/sb…   0B        buildkit.dockerfile.v0
+<missing>      13 days ago      ENV JAVA_HOME=/opt/java/openjdk                 0B        buildkit.dockerfile.v0
+<missing>      4 weeks ago      CMD ["/bin/sh"]                                 0B        buildkit.dockerfile.v0
+<missing>      4 weeks ago      ADD alpine-minirootfs-3.24.4-x86_64.tar.gz /…   9.09MB    buildkit.dockerfile.v0

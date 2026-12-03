@@ -1,0 +1,15 @@
+$ java src/main/java/HelloServer.java
+Serveur demarre sur le port 8080
+
+$ curl localhost:8080
+Bonjour depuis la machine DESKTOP-94OJ823 !
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100     44 100     44   0      0    607      0                              0
+100     44 100     44   0      0    606      0                              0
+100     44 100     44   0      0    605      0                              0
+
+$ hostname
+DESKTOP-94OJ823

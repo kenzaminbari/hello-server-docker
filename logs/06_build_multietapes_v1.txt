@@ -1,0 +1,26 @@
+$ docker build -q -f versions\Dockerfile.v1 -t kenzaminbari/hello-server:v1 .
+sha256:c033d049b78b4cf9ceec6fdcea288a87c1f95dd7a05c8aa0a9892fedbd4a6faf
+
+$ docker run -d --name hello -p 8081:8080 kenzaminbari/hello-server:v1
+5091cfef7b5dcf391936fac72e76996c57c55eb467a4a95472bdaaa723076b30
+docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint hello (d20508bca89f971e6419d2d6e2a69012cbacbf130c01cc98dc87d893b04b2995): Bind for 0.0.0.0:8081 failed: port is already allocated
+
+Run 'docker run --help' for more information
+
+$ curl -s localhost:8081
+Bonjour depuis la machine 0546a017fa7b !
+
+$ docker images kenzaminbari/hello-server
+IMAGE                            ID             DISK USAGE   CONTENT SIZE   EXTRA
+kenzaminbari/hello-server:1.0    bfbbaae06256        295MB         76.7MB   U    
+kenzaminbari/hello-server:mono   04718e127ee8        847MB          261MB        
+kenzaminbari/hello-server:v1     c033d049b78b        295MB         76.7MB   U    
+kenzaminbari/hello-server:v2     edc017441c4c        295MB         76.7MB        
+kenzaminbari/hello-server:v3     01e788af6a14        295MB         76.7MB        
+kenzaminbari/hello-server:v4     bfbbaae06256        295MB         76.7MB   U
+
+$ docker run --rm kenzaminbari/hello-server:v1 ls /app
+app.jar
+
+$ docker rm -f hello
+hello

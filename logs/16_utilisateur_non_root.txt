@@ -1,0 +1,17 @@
+$ docker build -q -f versions\Dockerfile.v4 -t kenzaminbari/hello-server:v4 .
+sha256:33a856de124d1d290703d59f6be49700c406bdc8c0c48ce1e0d03713e19852fa
+
+$ docker run -d --name hello -p 8081:8080 kenzaminbari/hello-server:v4
+bda7417cad0d3fcc693e309ae0206fc32776102d36a16cfb957004ba5973f202
+docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint hello (fbce10dc713b6c6ddcd2031044f131d73357471ccdecac224419b4b1953aa627): Bind for 0.0.0.0:8081 failed: port is already allocated
+
+Run 'docker run --help' for more information
+
+$ docker exec hello whoami
+Error response from daemon: container bda7417cad0d3fcc693e309ae0206fc32776102d36a16cfb957004ba5973f202 is not running
+
+$ docker exec hello sh -c "echo test > /etc/test && echo ecriture reussie"
+Error response from daemon: container bda7417cad0d3fcc693e309ae0206fc32776102d36a16cfb957004ba5973f202 is not running
+
+$ docker exec hello ls -l /app
+Error response from daemon: container bda7417cad0d3fcc693e309ae0206fc32776102d36a16cfb957004ba5973f202 is not running

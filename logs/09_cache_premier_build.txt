@@ -1,0 +1,18 @@
+$ docker build --progress=plain -f versions\Dockerfile.v1cache -t kenzaminbari/hello-server:v1 . 2>&1 | findstr /R "CACHED DONE"
+#1 DONE 0.0s
+#2 DONE 0.0s
+#3 DONE 0.7s
+#4 DONE 0.0s
+#5 DONE 0.1s
+#6 DONE 0.1s
+#7 DONE 0.0s
+#8 CACHED
+#9 CACHED
+#10 CACHED
+#11 DONE 0.0s
+#12 DONE 4.8s
+#13 CACHED
+#14 DONE 0.1s
+#15 DONE 0.4s
+
+duree : 7.1 s

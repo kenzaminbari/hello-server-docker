@@ -1,0 +1,39 @@
+$ docker build -q --build-arg APP_VERSION=1.1 -f versions\Dockerfile.v2 -t kenzaminbari/hello-server:v2 .
+sha256:3d5a42b1721bd30ab95e772cf1a90359b24f36980c564c2a3b2284450571b117
+
+$ docker inspect -f "{{index .Config.Labels \"org.opencontainers.image.version\"}}" kenzaminbari/hello-server:v2
+1.1
+
+$ docker run --rm kenzaminbari/hello-server:v2 env
+LANGUAGE=en_US:en
+HOSTNAME=d8fe520ecf6c
+SHLVL=1
+HOME=/root
+JAVA_VERSION=jdk-21.0.13.1+2
+GREETING=Bonjour
+PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+LANG=en_US.UTF-8
+LC_ALL=en_US.UTF-8
+JAVA_HOME=/opt/java/openjdk
+PWD=/app
+JRE_CACERTS_PATH=/opt/java/openjdk/lib/security/cacerts
+
+$ docker history --format "{{.CreatedBy}}" kenzaminbari/hello-server:v2
+CMD ["java" "-jar" "app.jar"]
+EXPOSE [8080/tcp]
+ENV GREETING=Bonjour
+LABEL org.opencontainers.image.version=1.1
+ARG APP_VERSION=1.1
+COPY /src/target/hello-server.jar app.jar # …
+WORKDIR /app
+ENTRYPOINT ["/__cacert_entrypoint.sh"]
+COPY --chmod=755 entrypoint.sh /__cacert_ent…
+RUN /bin/sh -c set -eux;     echo "Verifying…
+RUN /bin/sh -c set -eux;     ARCH="$(apk --p…
+ENV JAVA_VERSION=jdk-21.0.13.1+2
+RUN /bin/sh -c set -eux;     apk add --no-ca…
+ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_AL…
+ENV PATH=/opt/java/openjdk/bin:/usr/local/sb…
+ENV JAVA_HOME=/opt/java/openjdk
+CMD ["/bin/sh"]
+ADD alpine-minirootfs-3.24.4-x86_64.tar.gz /…

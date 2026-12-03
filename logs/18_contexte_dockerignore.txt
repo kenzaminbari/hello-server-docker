@@ -1,0 +1,24 @@
+# 1) sans .dockerignore
+$ docker build --progress=plain --no-cache -f versions\Dockerfile.mono -t ctx-test . 2>&1 | findstr "transferring"
+#1 transferring dockerfile: 182B done
+#4 transferring context: 2B done
+#7 transferring context: 80.05MB 5.1s
+#7 transferring context: 145.47MB 10.1s
+#7 transferring context: 201.00MB 15.2s
+#7 transferring context: 268.71MB 20.4s
+#7 transferring context: 315.51MB 25.5s done
+
+duree : 80.5 s
+
+# 2) avec .dockerignore
+$ type .dockerignore
+target/
+.git/
+.env
+*.bin
+$ docker build --progress=plain --no-cache -f versions\Dockerfile.mono -t ctx-test . 2>&1 | findstr "transferring"
+#1 transferring dockerfile: 182B 0.0s done
+#3 transferring context: 65B 0.0s done
+#4 transferring context: 1.98kB 0.1s done
+
+duree : 52.0 s

@@ -1,0 +1,24 @@
+$ docker volume ls --filter name=journal
+DRIVER    VOLUME NAME
+local     devoirdocker_journal
+
+$ docker compose down -v
+Container devoirdocker-ar-1 Stopping 
+ Container devoirdocker-client-1 Stopping 
+ Container devoirdocker-ar-1 Stopped 
+ Container devoirdocker-ar-1 Removing 
+ Container devoirdocker-ar-1 Removed 
+ Container devoirdocker-client-1 Stopped 
+ Container devoirdocker-client-1 Removing 
+ Container devoirdocker-client-1 Removed 
+ Container devoirdocker-fr-1 Stopping 
+ Container devoirdocker-fr-1 Stopped 
+ Container devoirdocker-fr-1 Removing 
+ Container devoirdocker-fr-1 Removed 
+ Volume devoirdocker_journal Removing 
+ Network devoirdocker_default Removing 
+ Volume devoirdocker_journal Removed 
+ Network devoirdocker_default Removed
+
+$ docker volume ls --filter name=journal
+DRIVER    VOLUME NAME

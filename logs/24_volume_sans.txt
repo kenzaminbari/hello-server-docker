@@ -1,0 +1,53 @@
+$ docker run -d --name web -p 8085:80 nginx
+7404a47899cccaf9fcdb3e066538ada99549f281ff57bfcc0ae3a2b4d57e333d
+Unable to find image 'nginx:latest' locally
+latest: Pulling from library/nginx
+96b93a1524c5: Pulling fs layer
+cf84a1d9ec18: Pulling fs layer
+40748add9f4f: Pulling fs layer
+2930fe57ac18: Pulling fs layer
+0e963785aec6: Pulling fs layer
+7863f34d5b18: Pulling fs layer
+9c2c223cd436: Pulling fs layer
+49964ceee462: Download complete
+96b93a1524c5: Download complete
+cf84a1d9ec18: Download complete
+2930fe57ac18: Download complete
+9c2c223cd436: Download complete
+93dea5ffef3a: Download complete
+0e963785aec6: Download complete
+40748add9f4f: Download complete
+40748add9f4f: Pull complete
+7863f34d5b18: Download complete
+9c2c223cd436: Pull complete
+7863f34d5b18: Pull complete
+cf84a1d9ec18: Pull complete
+2930fe57ac18: Pull complete
+0e963785aec6: Pull complete
+96b93a1524c5: Pull complete
+Digest: sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3
+Status: Downloaded newer image for nginx:latest
+
+$ docker cp bonjour.txt web:/usr/share/nginx/html/
+
+
+$ curl -s localhost:8085/bonjour.txt
+Bonjour depuis un fichier de l'hote !
+
+$ docker rm -f web
+web
+
+$ docker run -d --name web -p 8085:80 nginx
+94e814b7fead2e5c373ca1595c87e4c969c68d0b36b1ef4d8dccd16dea11fb3c
+
+$ curl -s localhost:8085/bonjour.txt
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.31.10</center>
+</body>
+</html>
+
+$ docker rm -f web
+web

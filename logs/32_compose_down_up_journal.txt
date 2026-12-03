@@ -1,0 +1,46 @@
+$ docker compose down
+Container devoirdocker-ar-1 Stopping 
+ Container devoirdocker-client-1 Stopping 
+ Container devoirdocker-ar-1 Stopped 
+ Container devoirdocker-ar-1 Removing 
+ Container devoirdocker-ar-1 Removed 
+ Container devoirdocker-client-1 Stopped 
+ Container devoirdocker-client-1 Removing 
+ Container devoirdocker-client-1 Removed 
+ Container devoirdocker-fr-1 Stopping 
+ Container devoirdocker-fr-1 Stopped 
+ Container devoirdocker-fr-1 Removing 
+ Container devoirdocker-fr-1 Removed 
+ Network devoirdocker_default Removing 
+ Network devoirdocker_default Removed
+
+$ docker compose up -d
+Network devoirdocker_default Creating 
+ Network devoirdocker_default Creating 
+ Network devoirdocker_default Created 
+ Network devoirdocker_default Created 
+ Container devoirdocker-fr-1 Creating 
+ Container devoirdocker-ar-1 Creating 
+ Container devoirdocker-ar-1 Created 
+ Container devoirdocker-fr-1 Created 
+ Container devoirdocker-client-1 Creating 
+ Container devoirdocker-client-1 Created 
+ Container devoirdocker-ar-1 Starting 
+ Container devoirdocker-fr-1 Starting 
+ Container devoirdocker-ar-1 Started 
+ Container devoirdocker-fr-1 Started 
+ Container devoirdocker-client-1 Starting 
+ Container devoirdocker-client-1 Started
+
+$ docker compose exec client cat /data/log.txt
+Bonjour depuis la machine d585af3ef4c5 !
+Bonjour depuis la machine d585af3ef4c5 !
+Bonjour depuis la machine d585af3ef4c5 !
+Bonjour depuis la machine d585af3ef4c5 !
+Bonjour depuis la machine d585af3ef4c5 !
+Bonjour depuis la machine d585af3ef4c5 !
+Bonjour depuis la machine d585af3ef4c5 !
+Bonjour depuis la machine d585af3ef4c5 !
+Bonjour depuis la machine dc8d93b51419 !
+Bonjour depuis la machine dc8d93b51419 !
+Bonjour depuis la machine dc8d93b51419 !

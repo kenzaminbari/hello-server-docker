@@ -1,0 +1,23 @@
+$ docker run -d --name fr -p 8081:8080 kenzaminbari/hello-server:v2
+0867cdc2458ead30275ef15a2a00ea863e07f7ee65e9f7397a191df7a85f620b
+docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint fr (e8da7104a004bdefbfec3a0a48983f744f1af689c141812e98cfac7d981eb289): Bind for 0.0.0.0:8081 failed: port is already allocated
+
+Run 'docker run --help' for more information
+
+$ docker run -d --name ar -p 8082:8080 -e GREETING=Salam kenzaminbari/hello-server:v2
+9d017b2aef0795b97d34de738fbedbec370d79c6bb872611e7fead5f0a8f835f
+docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint ar (8581493ee5ecf72289b9d7dbf8890e77a20ebe42d516d98a5caa8d92ad1dc8af): Bind for 0.0.0.0:8082 failed: port is already allocated
+
+Run 'docker run --help' for more information
+
+$ curl -s localhost:8081
+Bonjour depuis la machine 0546a017fa7b !
+
+$ curl -s localhost:8082
+Salam depuis la machine fdc49c3b4719 !
+
+$ docker inspect -f "{{.Config.Env}}" fr
+[PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin JAVA_HOME=/opt/java/openjdk LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8 JAVA_VERSION=jdk-21.0.13.1+2 GREETING=Bonjour]
+
+$ docker inspect -f "{{.Config.Env}}" ar
+[GREETING=Salam PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin JAVA_HOME=/opt/java/openjdk LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8 JAVA_VERSION=jdk-21.0.13.1+2]

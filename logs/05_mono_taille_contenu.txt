@@ -1,0 +1,23 @@
+$ docker images kenzaminbari/hello-server
+IMAGE                            ID             DISK USAGE   CONTENT SIZE   EXTRA
+kenzaminbari/hello-server:1.0    bfbbaae06256        295MB         76.7MB   U    
+kenzaminbari/hello-server:mono   04718e127ee8        847MB          261MB   U    
+kenzaminbari/hello-server:v1     08a2252a674c        295MB         76.7MB        
+kenzaminbari/hello-server:v2     edc017441c4c        295MB         76.7MB        
+kenzaminbari/hello-server:v3     01e788af6a14        295MB         76.7MB        
+kenzaminbari/hello-server:v4     bfbbaae06256        295MB         76.7MB   U
+
+$ docker exec hello mvn -v
+Error response from daemon: container 45e2084a4a7b7826e037c7c8b8c3a79289ce1becf158ee44bde0216375c611ea is not running
+
+$ docker exec hello ls /src
+Error response from daemon: container 45e2084a4a7b7826e037c7c8b8c3a79289ce1becf158ee44bde0216375c611ea is not running
+
+$ docker exec hello ls /src/target
+Error response from daemon: container 45e2084a4a7b7826e037c7c8b8c3a79289ce1becf158ee44bde0216375c611ea is not running
+
+$ docker exec hello du -sh /root/.m2 /usr/share/maven /opt/java/openjdk
+Error response from daemon: container 45e2084a4a7b7826e037c7c8b8c3a79289ce1becf158ee44bde0216375c611ea is not running
+
+$ docker rm -f hello
+hello

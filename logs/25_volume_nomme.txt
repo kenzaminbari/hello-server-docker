@@ -1,0 +1,21 @@
+$ docker run -d --name web -p 8085:80 -v pages:/usr/share/nginx/html nginx
+fb06220aca2ee0d845f225368173544ac62c27d9b7fa01079ef95e64b945f178
+
+$ docker cp bonjour.txt web:/usr/share/nginx/html/
+
+
+$ docker rm -f web
+web
+
+$ docker run -d --name web -p 8085:80 -v pages:/usr/share/nginx/html nginx
+b97ddb289dc1b7dc4e20aa3f93cd9f829f4d8f2c7a861ddb523ad57991ff49fa
+
+$ curl -s localhost:8085/bonjour.txt
+Bonjour depuis un fichier de l'hote !
+
+$ docker volume ls --filter name=pages
+DRIVER    VOLUME NAME
+local     pages
+
+$ docker rm -f web
+web

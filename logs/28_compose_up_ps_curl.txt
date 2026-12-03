@@ -1,0 +1,33 @@
+$ docker compose up -d
+Network devoirdocker_default Creating 
+ Volume devoirdocker_journal Creating 
+ Volume devoirdocker_journal Creating 
+ Network devoirdocker_default Creating 
+ Volume devoirdocker_journal Created 
+ Volume devoirdocker_journal Created 
+ Network devoirdocker_default Created 
+ Network devoirdocker_default Created 
+ Container devoirdocker-fr-1 Creating 
+ Container devoirdocker-ar-1 Creating 
+ Container devoirdocker-fr-1 Created 
+ Container devoirdocker-client-1 Creating 
+ Container devoirdocker-ar-1 Created 
+ Container devoirdocker-client-1 Created 
+ Container devoirdocker-ar-1 Starting 
+ Container devoirdocker-fr-1 Starting 
+ Container devoirdocker-ar-1 Started 
+ Container devoirdocker-fr-1 Started 
+ Container devoirdocker-client-1 Starting 
+ Container devoirdocker-client-1 Started
+
+$ docker compose ps --format "table {{.Name}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+NAME                    IMAGE                           STATUS                   PORTS
+devoirdocker-ar-1       kenzaminbari/hello-server:1.0   Up 9 seconds (healthy)   0.0.0.0:8082->8080/tcp, [::]:8082->8080/tcp
+devoirdocker-client-1   alpine:3.22                     Up 8 seconds             
+devoirdocker-fr-1       kenzaminbari/hello-server:1.0   Up 8 seconds (healthy)   0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp
+
+$ curl -s localhost:8081
+Bonjour depuis la machine d585af3ef4c5 !
+
+$ curl -s localhost:8082
+Salam depuis la machine 7194dbcead0f !

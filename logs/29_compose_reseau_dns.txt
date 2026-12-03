@@ -1,0 +1,9 @@
+$ docker network ls --filter name=devoirdocker
+NETWORK ID     NAME                   DRIVER    SCOPE
+0fdedeb32d21   devoirdocker_default   bridge    local
+
+$ docker compose exec fr wget -qO- http://ar:8080
+Salam depuis la machine 7194dbcead0f !
+
+$ docker compose exec fr wget -qO- -T 3 http://ar:8082
+wget: can't connect to remote host (172.21.0.2): Connection refused

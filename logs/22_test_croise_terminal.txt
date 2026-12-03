@@ -1,0 +1,15 @@
+$ docker rmi kenzaminbari/hello-server:1.0
+Untagged: kenzaminbari/hello-server:1.0
+
+$ docker run -d --name camarade -p 8090:8080 kenzaminbari/hello-server:1.0
+cc63b08adff33bc9c5b692cc42092eadc2622d923fba86f8a21763841cfa0a1c
+Unable to find image 'kenzaminbari/hello-server:1.0' locally
+1.0: Pulling from kenzaminbari/hello-server
+Digest: sha256:33a856de124d1d290703d59f6be49700c406bdc8c0c48ce1e0d03713e19852fa
+Status: Downloaded newer image for kenzaminbari/hello-server:1.0
+
+$ curl -s localhost:8090
+Bonjour depuis la machine cc63b08adff3 !
+
+$ docker rm -f camarade
+camarade

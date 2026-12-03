@@ -1,0 +1,14 @@
+$ docker run -d --name hello -p 8081:8080 kenzaminbari/hello-server:mono
+45e2084a4a7b7826e037c7c8b8c3a79289ce1becf158ee44bde0216375c611ea
+docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint hello (d44a0a740d9948a5b1b2467ddff1697ba735b9f2530dc552e60fe0724cc25c09): Bind for 0.0.0.0:8081 failed: port is already allocated
+
+Run 'docker run --help' for more information
+
+$ curl -s localhost:8081
+Bonjour depuis la machine 0546a017fa7b !
+
+$ docker ps --format "table {{.ID}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}\t{{.Names}}"
+CONTAINER ID   IMAGE                           STATUS                    PORTS                                         NAMES
+3f54e8e10f38   alpine:3.22                     Up 15 minutes                                                           devoirdocker-client-1
+fdc49c3b4719   kenzaminbari/hello-server:1.0   Up 15 minutes (healthy)   0.0.0.0:8082->8080/tcp, [::]:8082->8080/tcp   devoirdocker-ar-1
+0546a017fa7b   kenzaminbari/hello-server:1.0   Up 15 minutes (healthy)   0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp   devoirdocker-fr-1

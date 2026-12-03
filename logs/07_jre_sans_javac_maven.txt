@@ -1,0 +1,7 @@
+$ docker run --rm eclipse-temurin:21-jre-alpine sh -c "javac -version; mvn -v"
+Unable to find image 'eclipse-temurin:21-jre-alpine' locally
+21-jre-alpine: Pulling from library/eclipse-temurin
+Digest: sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+Status: Downloaded newer image for eclipse-temurin:21-jre-alpine
+sh: javac: not found
+sh: mvn: not found

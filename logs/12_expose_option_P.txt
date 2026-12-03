@@ -1,0 +1,12 @@
+$ docker run -d --name auto -P kenzaminbari/hello-server:v2
+f0d9b60dbb58ecf6dca64f19b6fe01e276d382f671549ea971b35757b5e9e923
+
+$ docker port auto
+8080/tcp -> 0.0.0.0:32768
+
+$ docker ps --format "table {{.Names}}\t{{.Ports}}"
+NAMES                   PORTS
+auto                    0.0.0.0:32768->8080/tcp
+devoirdocker-client-1   
+devoirdocker-ar-1       0.0.0.0:8082->8080/tcp, [::]:8082->8080/tcp
+devoirdocker-fr-1       0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp
