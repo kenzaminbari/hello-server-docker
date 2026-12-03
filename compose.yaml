@@ -1,0 +1,24 @@
+services:
+  fr:
+    image: kenzaminbari/hello-server:1.0
+    ports:
+      - "8081:8080"
+  ar:
+    image: kenzaminbari/hello-server:1.0
+    environment:
+      GREETING: "Salam"
+    ports:
+      - "8082:8080"
+  client:
+    image: alpine:3.22
+    command:
+      - sh
+      - -c
+      - while true; do wget -qO- http://fr:8080 >> /data/log.txt; sleep 5; done
+    volumes:
+      - journal:/data
+    depends_on:
+      - fr
+
+volumes:
+  journal:
